@@ -58,7 +58,7 @@ export default function Team() {
 
   const directBusiness = rewards?.directBusiness ?? 0;
   const directCount    = rewards?.directTeam    ?? user?.directCount ?? 0;
-  const indirectCount  = rewards?.indirectTeam  ?? 0;
+  const totalTeam      = rewards?.totalTeam     ?? user?.teamCount   ?? 0;
   const globalTeam     = rewards?.globalTeam    ?? 0;
   const activeTeam     = rewards?.activeTeam    ?? 0;
 
@@ -74,7 +74,7 @@ export default function Team() {
         />
         <ClickTile
           icon={Users} tone="text-fuchsia-400"
-          label="My team" value={indirectCount} sub="Indirect"
+          label="My team" value={totalTeam}    sub="Direct + indirect"
           onClick={() => navigate("/team/indirect")}
         />
         <ClickTile
@@ -133,7 +133,7 @@ function DirectMemberRow({ member }) {
   return (
     <li className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-navy-900/70 px-3.5 py-3">
       <div className="flex items-center gap-2.5 min-w-0">
-        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${member.hasInvested ? "bg-emerald-500/20 text-emerald-300" : "bg-white/5 text-slate-500"}`}>
+        <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold bg-white/5 text-slate-400"}>
           {member.walletAddress.slice(2, 4).toUpperCase()}
         </span>
         <div className="min-w-0">
@@ -152,16 +152,7 @@ function DirectMemberRow({ member }) {
           {copied ? <CheckCheck className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
         </button>
 
-        {/* Plan active badge */}
-        {member.hasInvested ? (
-          <span className="flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
-            <BadgeCheck className="h-3.5 w-3.5" /> Active
-          </span>
-        ) : (
-          <span className="flex items-center gap-1 rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-500">
-            <Lock className="h-3 w-3" /> Inactive
-          </span>
-        )}
+
       </div>
     </li>
   );

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BadgeCheck, Lock, Copy, CheckCheck } from "lucide-react";
+import { Copy, CheckCheck } from "lucide-react";
 
 /**
  * Shared member row used across Direct / Indirect / Global team pages.
@@ -31,9 +31,7 @@ export default function MemberRow({ member }) {
       <div className="flex items-center gap-2.5 min-w-0">
         <span
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-            member.hasInvested
-              ? "bg-emerald-500/20 text-emerald-300"
-              : "bg-white/5 text-slate-500"
+            "bg-white/5 text-slate-400"
           }`}
         >
           {member.walletAddress.slice(2, 4).toUpperCase()}
@@ -58,15 +56,7 @@ export default function MemberRow({ member }) {
             : <Copy className="h-3.5 w-3.5" />}
         </button>
 
-        {member.hasInvested ? (
-          <span className="flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
-            <BadgeCheck className="h-3.5 w-3.5" /> Active
-          </span>
-        ) : (
-          <span className="flex items-center gap-1 rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-500">
-            <Lock className="h-3 w-3" /> Inactive
-          </span>
-        )}
+
       </div>
     </li>
   );

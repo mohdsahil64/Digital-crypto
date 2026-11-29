@@ -36,10 +36,6 @@ export default function TeamGlobal() {
   }, [address]);
 
   useEffect(() => { load(); }, [load]);
-
-  const active   = members.filter((m) => m.hasInvested).length;
-  const inactive = members.length - active;
-
   const rootShort = root
     ? `${root.slice(0, 6)}…${root.slice(-4)}`
     : null;
@@ -73,12 +69,6 @@ export default function TeamGlobal() {
       <div className="mb-4 flex flex-wrap gap-2">
         <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">
           Total <strong className="text-slate-100">{members.length}</strong>
-        </span>
-        <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-300">
-          Active <strong>{active}</strong>
-        </span>
-        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">
-          Inactive <strong>{inactive}</strong>
         </span>
       </div>
 

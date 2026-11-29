@@ -114,7 +114,7 @@ adminRouter.get("/users", requireAdmin, async (req, res) => {
 
     // Only registered users count as real members of the platform.
     const params = [];
-    let where = "WHERE registered = TRUE";
+    let where = "WHERE registered = TRUE AND has_invested = TRUE";
     if (q) {
       params.push(`%${q}%`);
       where += ` AND wallet_address LIKE $${params.length}`;
@@ -130,7 +130,7 @@ adminRouter.get("/users", requireAdmin, async (req, res) => {
     // ALL registered addresses (independent of the search filter) — used both for the
     // platform-wide "Total USDT" and to reuse balances for the listed rows.
     const allRegistered = await query(
-      "SELECT wallet_address FROM users WHERE registered = TRUE"
+      "SELECT wallet_address FROM users WHERE registered = TRUE AND has_invested = TRUE"
     );
     const allAddresses = allRegistered.rows.map((r) => r.wallet_address);
 

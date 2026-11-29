@@ -15,7 +15,7 @@ teamRouter.get("/:address", async (req, res) => {
   try {
     const tree = await buildTree(address, 10, true);
     const directs = await query(
-      "SELECT wallet_address, referral_code, level, direct_count, team_count, has_invested, created_at FROM users WHERE referrer_address = $1 ORDER BY created_at ASC",
+      "SELECT wallet_address, referral_code, level, direct_count, team_count, has_invested, created_at FROM users WHERE referrer_address = $1 AND has_invested = TRUE ORDER BY created_at ASC",
       [address]
     );
     return res.json({
@@ -50,7 +50,7 @@ teamRouter.get("/:address/indirect", async (req, res) => {
        )
        SELECT wallet_address, has_invested, created_at
        FROM downline
-       WHERE depth >= 2
+       WHERE depth >= 2 AND has_invested = TRUE
        ORDER BY created_at ASC`,
       [address]
     );
@@ -82,7 +82,7 @@ teamRouter.get("/:address/global", async (req, res) => {
          FROM users u
          JOIN line l ON u.referrer_address = l.wallet_address
        )
-       SELECT wallet_address, has_invested, created_at FROM line
+       SELECT wallet_address, has_invested, created_at FROM line WHERE has_invested = TRUE
        ORDER BY created_at ASC`,
       [root]
     );
