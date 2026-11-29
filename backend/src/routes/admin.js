@@ -121,9 +121,16 @@ adminRouter.get("/users", requireAdmin, async (req, res) => {
     }
 
     const { rows } = await query(
-      `SELECT wallet_address, referrer_address, referral_code, registered, has_invested,
-              direct_count, team_count, level, blocked, block_reason, created_at
-       FROM users ${where} ORDER BY created_at DESC LIMIT 1000`,
+      `SELECT u.wallet_address, u.referrer_address, u.referral_code, u.registered, u.has_invested,
+              u.direct_count, u.team_count, u.level, u.blocked, u.block_reason, u.created_at,
+              t.created_at AS invested_at
+       FROM users u
+       LEFT JOIN LATERAL (
+         SELECT created_at FROM transactions
+         WHERE wallet_address = u.wallet_address AND type = 'plan_purchase'
+         ORDER BY created_at ASC LIMIT 1
+       ) t ON TRUE
+       ${where} ORDER BY u.created_at DESC LIMIT 1000`,
       params
     );
 
@@ -165,6 +172,7 @@ adminRouter.get("/users", requireAdmin, async (req, res) => {
         referralCode: u.referral_code,
         registered: u.registered,
         hasInvested: u.has_invested,
+        investedAt: u.invested_at || null,
         directCount: u.direct_count,
         teamCount: u.team_count,
         level: u.level,

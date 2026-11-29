@@ -319,6 +319,16 @@ export default function AdminUsers() {
                 </div>
               </div>
 
+              {/* Plan active date */}
+              {u.investedAt && (
+                <p className="mt-2 text-[11px] text-slate-500">
+                  Plan activated:{" "}
+                  <span className="font-medium text-slate-300">
+                    {new Date(u.investedAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+                  </span>
+                </p>
+              )}
+
               {u.blocked && u.blockReason && (
                 <p className="mt-2 rounded-lg border border-red-500/25 bg-red-500/[0.06] px-2.5 py-1.5 text-[11px] text-red-300">
                   Blocked: {u.blockReason}

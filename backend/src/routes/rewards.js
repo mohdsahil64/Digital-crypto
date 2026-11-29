@@ -54,10 +54,10 @@ rewardsRouter.get("/:address", async (req, res) => {
     // Team figures from the live graph (reliable). "active" = bought the plan.
     // - directTeam : members this user referred directly.
     // - totalTeam  : this user's full downline (direct + indirect) = "My Team".
-    const totalTeam = stats.teamTotal;
+    const totalTeam = stats.teamActive;
     const activeTeam = stats.teamActive;
-    const inactiveTeam = Math.max(totalTeam - activeTeam, 0);
-    const directTeam = stats.directTotal;
+    const inactiveTeam = Math.max(stats.teamTotal - activeTeam, 0);
+    const directTeam = stats.directActive;
     // directBusiness = active directs × plan price (same calc as computeLevel).
     const directBusiness = stats.directBusiness ?? (stats.directActive * config.planPriceUsd);
 
@@ -73,7 +73,7 @@ rewardsRouter.get("/:address", async (req, res) => {
          SELECT u.wallet_address FROM users u
          JOIN line l ON u.referrer_address = l.wallet_address
        )
-       SELECT COUNT(*)::int AS n FROM line`,
+       SELECT COUNT(*)::int AS n FROM line WHERE has_invested = TRUE`,
       [lineRoot]
     );
     const globalTeam = Number(globalRow.rows[0]?.n || 0);

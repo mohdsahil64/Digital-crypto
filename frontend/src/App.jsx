@@ -1,4 +1,6 @@
 import { Routes, Route } from "react-router-dom";
+import { useState, useEffect } from "react";
+import Launch from "./pages/Launch.jsx";
 import Hero from "./pages/Hero.jsx";
 import HowItWorks from "./pages/HowItWorks.jsx";
 import Register from "./pages/Register.jsx";
@@ -25,6 +27,9 @@ import RefundPolicy from "./pages/legal/RefundPolicy.jsx";
 import MaintenanceGate from "./components/MaintenanceGate.jsx";
 import AuthGate from "./components/AuthGate.jsx";
 
+// Launch date: 2 Jan 2026 14:00 IST = 08:30 UTC
+const LAUNCH_DATE = new Date("2026-01-02T08:30:00.000Z");
+
 // Wrap a user page: maintenance check -> wallet connect/verify gate -> page.
 function Protected({ children, require }) {
   return (
@@ -35,6 +40,18 @@ function Protected({ children, require }) {
 }
 
 export default function App() {
+  const [launched, setLaunched] = useState(() => Date.now() >= LAUNCH_DATE);
+
+  useEffect(() => {
+    if (launched) return;
+    const diff = LAUNCH_DATE - Date.now();
+    if (diff <= 0) { setLaunched(true); return; }
+    const t = setTimeout(() => setLaunched(true), diff);
+    return () => clearTimeout(t);
+  }, [launched]);
+
+  if (!launched) return <Launch />;
+
   return (
     <Routes>
       {/* Admin panel — normal browser, no wallet needed. Not affected by maintenance. */}

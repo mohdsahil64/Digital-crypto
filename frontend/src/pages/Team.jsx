@@ -66,6 +66,10 @@ export default function Team() {
     <AppLayout title="My team">
 
       {/* ── Clickable count tiles ── */}
+      <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-accent-500/10 px-3 py-1 text-[11px] font-medium text-accent-300 ring-1 ring-accent-500/20">
+        <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
+        Only members with an active plan are counted.
+      </p>
       <div className="grid grid-cols-3 gap-2.5">
         <ClickTile
           icon={UserPlus} tone="text-amber-400"
