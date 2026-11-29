@@ -3,7 +3,7 @@ import { Coins, Users, TrendingUp, Zap, Gift, Shield } from "lucide-react";
 
 // ── Launch date: 2 January 2026, 14:00 IST (UTC+5:30 = 08:30 UTC) ──
 // Change this to the actual date if needed.
-const LAUNCH_DATE = new Date("2026-01-02T08:30:00.000Z");
+const LAUNCH_DATE = new Date("2026-11-30T08:30:00.000Z");
 
 const BENEFITS = [
   { icon: Coins,      title: "Daily USDT Rewards",   desc: "Earn passive income every single day — up to $10,000/day at the top level." },

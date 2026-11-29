@@ -27,8 +27,8 @@ import RefundPolicy from "./pages/legal/RefundPolicy.jsx";
 import MaintenanceGate from "./components/MaintenanceGate.jsx";
 import AuthGate from "./components/AuthGate.jsx";
 
-// Launch date: 2 Jan 2026 14:00 IST = 08:30 UTC
-const LAUNCH_DATE = new Date("2026-01-02T08:30:00.000Z");
+// Launch date: 30 Nov 2026 14:00 IST = 08:30 UTC
+const LAUNCH_DATE = new Date("2026-11-30T08:30:00.000Z");
 
 // Wrap a user page: maintenance check -> wallet connect/verify gate -> page.
 function Protected({ children, require }) {
