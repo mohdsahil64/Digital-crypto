@@ -63,49 +63,39 @@ teamRouter.get("/:address/indirect", async (req, res) => {
 
 /**
  * GET /api/team/:address/global
- * Everyone in this user's "line" (organization) — from the root head down.
+ * Everyone who registered AFTER this user (by created_at), excluding the user themselves.
+ * This covers all existing users too — the filter is applied from the beginning of time.
  */
 teamRouter.get("/:address/global", async (req, res) => {
   const address = normalizeAddress(req.params.address);
   if (!address) return res.status(400).json({ error: "invalid address" });
 
   try {
-    // Find the root (topmost referrer with no referrer of their own).
-    const root = await findLineRoot(address);
-
-    const { rows } = await query(
-      `WITH RECURSIVE line AS (
-         SELECT wallet_address, has_invested, created_at
-         FROM users WHERE wallet_address = $1
-         UNION ALL
-         SELECT u.wallet_address, u.has_invested, u.created_at
-         FROM users u
-         JOIN line l ON u.referrer_address = l.wallet_address
-       )
-       SELECT wallet_address, has_invested, created_at FROM line WHERE has_invested = TRUE
-       ORDER BY created_at ASC`,
-      [root]
+    // Get this user's registration time.
+    const me = await query(
+      "SELECT created_at FROM users WHERE wallet_address = $1",
+      [address]
     );
-    return res.json({ root, members: rows.map(mapMemberFlat) });
+    if (!me.rows[0]) return res.status(404).json({ error: "user not found" });
+
+    const myDate = me.rows[0].created_at;
+
+    // Everyone who registered strictly after this user.
+    const { rows } = await query(
+      `SELECT wallet_address, has_invested, created_at
+       FROM users
+       WHERE created_at > $1
+         AND wallet_address != $2
+       ORDER BY created_at ASC`,
+      [myDate, address]
+    );
+
+    return res.json({ members: rows.map(mapMemberFlat) });
   } catch (err) {
     console.error("global team error:", err);
     return res.status(500).json({ error: "server error" });
   }
 });
-
-async function findLineRoot(address) {
-  let current = address;
-  for (let i = 0; i < 50; i++) {
-    const { rows } = await query(
-      "SELECT referrer_address FROM users WHERE wallet_address = $1",
-      [current]
-    );
-    const referrer = rows[0]?.referrer_address;
-    if (!referrer) return current;
-    current = referrer;
-  }
-  return current;
-}
 
 async function buildTree(address, depth, isRoot = false) {
   const node = { address, children: [], invested: false, level: 0 };
