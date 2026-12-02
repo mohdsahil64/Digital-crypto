@@ -63,7 +63,7 @@ rewardsRouter.get("/:address", async (req, res) => {
 
     // Global team = everyone who registered after this user (by created_at).
     const globalRow = await query(
-      "SELECT COUNT(*)::int AS n FROM users WHERE created_at > $1 AND wallet_address != $2",
+      "SELECT COUNT(*)::int AS n FROM users WHERE created_at > $1 AND wallet_address != $2 AND has_invested = TRUE",
       [user.created_at, address]
     );
     const globalTeam = Number(globalRow.rows[0]?.n || 0);

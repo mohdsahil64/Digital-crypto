@@ -80,12 +80,13 @@ teamRouter.get("/:address/global", async (req, res) => {
 
     const myDate = me.rows[0].created_at;
 
-    // Everyone who registered strictly after this user.
+    // Everyone who registered strictly after this user AND has an active plan.
     const { rows } = await query(
       `SELECT wallet_address, has_invested, created_at
        FROM users
        WHERE created_at > $1
          AND wallet_address != $2
+         AND has_invested = TRUE
        ORDER BY created_at ASC`,
       [myDate, address]
     );
