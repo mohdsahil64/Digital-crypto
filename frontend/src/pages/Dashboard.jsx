@@ -80,7 +80,7 @@ export default function Dashboard() {
   const level          = rewards?.level ?? 0;
   const balance        = rewards?.availableBalance ?? 0;
   const daily          = rewards?.dailyReward ?? 0;
-  const activeTeam     = rewards?.activeTeam ?? 0;
+  const globalActive   = rewards?.globalActive ?? rewards?.globalTeam ?? 0;
 
   return (
     <AppLayout title="Dashboard" showBack={false}>
@@ -231,7 +231,7 @@ export default function Dashboard() {
         levels={levels}
         currentLevel={level}
         directBusiness={directBusiness}
-        teamCount={activeTeam}
+        teamCount={globalActive}
       />
     </AppLayout>
   );
@@ -322,7 +322,7 @@ function LevelSlider({ levels, currentLevel, directBusiness, teamCount }) {
                 prefix="$"
               />
               <Requirement
-                label="Total active team"
+                label="Total active team (global)"
                 have={teamCount}
                 need={l.team}
                 achieved={achieved}

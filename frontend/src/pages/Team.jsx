@@ -60,7 +60,7 @@ export default function Team() {
   const directCount    = rewards?.directTeam    ?? user?.directCount ?? 0;
   const totalTeam      = rewards?.totalTeam     ?? user?.teamCount   ?? 0;
   const globalTeam     = rewards?.globalTeam    ?? 0;
-  const activeTeam     = rewards?.activeTeam    ?? 0;
+  const globalActive   = rewards?.globalActive  ?? rewards?.globalTeam ?? 0;
 
   return (
     <AppLayout title="My team">
@@ -111,7 +111,7 @@ export default function Team() {
         levels={levels}
         currentLevel={currentLevel}
         directBusiness={directBusiness}
-        teamCount={activeTeam}
+        teamCount={globalActive}
       />
 
     </AppLayout>
@@ -270,7 +270,7 @@ function LevelSlider({ levels, currentLevel, directBusiness, teamCount }) {
                 prefix="$"
               />
               <Requirement
-                label="Total active team"
+                label="Total active team (global)"
                 have={teamCount}
                 need={l.team}
                 achieved={achieved}

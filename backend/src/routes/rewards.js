@@ -52,14 +52,13 @@ rewardsRouter.get("/:address", async (req, res) => {
     const totalWithdrawn = Number(totalWithdrawnRow.rows[0].total);
 
     // Team figures from the live graph (reliable). "active" = bought the plan.
-    // - directTeam : members this user referred directly.
-    // - totalTeam  : this user's full downline (direct + indirect) = "My Team".
-    const totalTeam = stats.teamActive;
-    const activeTeam = stats.teamActive;
+    const totalTeam   = stats.teamTotal;
+    const activeTeam  = stats.teamActive;
     const inactiveTeam = Math.max(stats.teamTotal - activeTeam, 0);
-    const directTeam = stats.directActive;
-    // directBusiness = active directs × plan price (same calc as computeLevel).
+    const directTeam  = stats.directTotal;
     const directBusiness = stats.directBusiness ?? (stats.directActive * config.planPriceUsd);
+    // globalActive = used for level unlock progress bar
+    const globalActive = stats.globalActive ?? globalTeam;
 
     // Global team = everyone who registered after this user (by created_at).
     const globalRow = await query(
@@ -89,6 +88,7 @@ rewardsRouter.get("/:address", async (req, res) => {
       indirectTeam,
       directBusiness,
       globalTeam,
+      globalActive,
       availableBalance: Math.max(totalRewards - totalWithdrawn, 0),
       history: history.rows.map((r) => ({
         amountUsd: Number(r.amount_usd),

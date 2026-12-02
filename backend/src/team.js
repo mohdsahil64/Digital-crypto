@@ -42,15 +42,24 @@ export async function getTeamStats(address) {
   const teamTotal    = Number(downRow.rows[0]?.total    || 0);
   const teamActive   = Number(downRow.rows[0]?.active   || 0);
 
-  // Direct business = total USDT invested by active direct referrals.
-  // Each active member paid planPriceUsd (default $5).
+  // Global active = everyone who registered AFTER this user with an active plan.
+  // This is used for level unlock (instead of just direct+indirect downline).
+  const globalRow = await query(
+    `SELECT COUNT(*)::int AS n FROM users
+     WHERE created_at > (SELECT created_at FROM users WHERE wallet_address = $1)
+       AND wallet_address != $1
+       AND has_invested = TRUE`,
+    [address]
+  );
+  const globalActive = Number(globalRow.rows[0]?.n || 0);
+
   const planPrice = appConfig?.planPriceUsd ?? 5;
   const directBusiness = directActive * planPrice;
 
-  // Level is earned on ACTIVE direct business + ACTIVE team size.
-  const level = computeLevel(directBusiness, teamActive);
+  // Level is earned on ACTIVE direct business + GLOBAL active team size.
+  const level = computeLevel(directBusiness, globalActive);
 
-  return { directTotal, directActive, directBusiness, teamTotal, teamActive, level };
+  return { directTotal, directActive, directBusiness, teamTotal, teamActive, globalActive, level };
 }
 
 /**
